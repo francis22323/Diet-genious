@@ -1,0 +1,2040 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DietGenius - Tu Coach Personal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary-color: #4361ee;
+            --secondary-color: #3f37c9;
+            --accent-color: #f72585;
+            --success-color: #06ffa5;
+            --dark-color: #1a1a2e;
+            --light-color: #f8f9fa;
+            --gradient: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container-fluid {
+            padding: 0;
+        }
+
+        /* Welcome Screen */
+        .welcome-screen {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            transition: all 0.5s ease;
+        }
+
+        .welcome-screen.hidden {
+            display: none;
+        }
+
+        .logo {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #fff, #f72585);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(255, 255, 255, 0.3);
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            margin-bottom: 3rem;
+            opacity: 0.9;
+        }
+
+        /* Language Selection */
+        .language-selection {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .language-btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .language-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-3px);
+        }
+
+        .flag-icon {
+            font-size: 1.5rem;
+            margin-right: 1rem;
+        }
+
+        /* Measurement System */
+        .measurement-system {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            margin-top: 2rem;
+        }
+
+        .system-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .system-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-3px);
+        }
+
+        /* Main App */
+        .main-app {
+            display: none;
+            min-height: 100vh;
+            background: #f8f9fa;
+        }
+
+        .main-app.active {
+            display: block;
+        }
+
+        .navbar {
+            background: var(--gradient);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+
+        .nav-link {
+            color: rgba(255, 255, 255, 0.8) !important;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: white !important;
+        }
+
+        .nav-link.active {
+            color: white !important;
+            border-bottom: 2px solid white;
+        }
+
+        /* Steps Container */
+        .steps-container {
+            padding: 2rem 0;
+        }
+
+        .step {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .step.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .step-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .step-title {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--dark-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .step-description {
+            color: #6c757d;
+        }
+
+        .progress-container {
+            margin-bottom: 2rem;
+        }
+
+        .progress {
+            height: 10px;
+            border-radius: 10px;
+            background: rgba(67, 97, 238, 0.1);
+        }
+
+        .progress-bar {
+            background: var(--gradient);
+            border-radius: 10px;
+        }
+
+        /* Form Cards */
+        .form-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: var(--dark-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-control, .form-select {
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 0.75rem 1rem;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(67, 97, 238, 0.25);
+        }
+
+        /* Gender Selection */
+        .gender-selection {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .gender-option {
+            flex: 1;
+            padding: 1.5rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .gender-option:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.2);
+        }
+
+        .gender-option.selected {
+            background: var(--gradient);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .gender-icon {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Goal Selection */
+        .goal-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .goal-card {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .goal-card:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.2);
+        }
+
+        .goal-card.selected {
+            background: var(--gradient);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .goal-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Food Input */
+        .food-input-container {
+            margin-bottom: 2rem;
+        }
+
+        .food-tag {
+            display: inline-block;
+            background: var(--gradient);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            margin: 0.25rem;
+            font-size: 0.9rem;
+        }
+
+        .food-tag .remove-food {
+            margin-left: 0.5rem;
+            cursor: pointer;
+        }
+
+        /* Recipe Cards */
+        .recipe-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .recipe-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .recipe-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .recipe-content {
+            padding: 1.5rem;
+        }
+
+        .recipe-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: var(--dark-color);
+        }
+
+        .recipe-description {
+            color: #6c757d;
+            margin-bottom: 1rem;
+        }
+
+        .nutrition-info {
+            display: flex;
+            justify-content: space-between;
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 10px;
+        }
+
+        .nutrition-item {
+            text-align: center;
+        }
+
+        .nutrition-value {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .nutrition-label {
+            font-size: 0.8rem;
+            color: #6c757d;
+        }
+
+        .recipe-action {
+            margin-top: 1rem;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .btn-tutorial {
+            background: var(--gradient);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        .btn-tutorial:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
+        }
+
+        .btn-tutorial i {
+            margin-right: 0.5rem;
+        }
+
+        .recipe-difficulty {
+            display: flex;
+            align-items: center;
+        }
+
+        .difficulty-dots {
+            display: flex;
+            margin-left: 0.5rem;
+        }
+
+        .difficulty-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #e0e0e0;
+            margin-right: 3px;
+        }
+
+        .difficulty-dot.active {
+            background-color: var(--accent-color);
+        }
+
+        /* Exercise Cards */
+        .exercise-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .exercise-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .exercise-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .exercise-content {
+            padding: 1.5rem;
+        }
+
+        .exercise-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: var(--dark-color);
+        }
+
+        .exercise-description {
+            color: #6c757d;
+            margin-bottom: 1rem;
+        }
+
+        .exercise-details {
+            display: flex;
+            justify-content: space-between;
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 10px;
+        }
+
+        .exercise-item {
+            text-align: center;
+        }
+
+        .exercise-value {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .exercise-label {
+            font-size: 0.8rem;
+            color: #6c757d;
+        }
+
+        /* Buttons */
+        .btn-primary-custom {
+            background: var(--gradient);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 0.75rem 2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary-custom:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
+        }
+
+        .btn-secondary-custom {
+            background: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+            border-radius: 10px;
+            padding: 0.75rem 2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary-custom:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .btn-group-custom {
+            display: flex;
+            gap: 1rem;
+            justify-content: space-between;
+            margin-top: 2rem;
+        }
+
+        /* Tutorial Modal */
+        .tutorial-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            overflow-y: auto;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .tutorial-modal.active {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .tutorial-content {
+            background-color: white;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .tutorial-header {
+            position: relative;
+            height: 250px;
+            border-radius: 20px 20px 0 0;
+            overflow: hidden;
+        }
+
+        .tutorial-header-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .tutorial-header-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 2rem;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            color: white;
+        }
+
+        .tutorial-title {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .tutorial-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .tutorial-close:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: rotate(90deg);
+        }
+
+        .tutorial-body {
+            padding: 2rem;
+        }
+
+        .tutorial-section {
+            margin-bottom: 2rem;
+        }
+
+        .tutorial-section-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--dark-color);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .tutorial-section-title i {
+            margin-right: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .tutorial-time {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .time-item {
+            display: flex;
+            align-items: center;
+        }
+
+        .time-item i {
+            margin-right: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .ingredients-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .ingredient-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .ingredient-item:last-child {
+            border-bottom: none;
+        }
+
+        .ingredient-name {
+            font-weight: 500;
+        }
+
+        .ingredient-amount {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .steps-list {
+            counter-reset: step-counter;
+            list-style: none;
+            padding: 0;
+        }
+
+        .step-item {
+            position: relative;
+            padding-left: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .step-item::before {
+            counter-increment: step-counter;
+            content: counter(step-counter);
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 2rem;
+            height: 2rem;
+            background: var(--gradient);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+        }
+
+        .step-text {
+            line-height: 1.6;
+        }
+
+        .tutorial-nutrition {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 1.5rem;
+        }
+
+        .nutrition-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+        }
+
+        .nutrition-card {
+            text-align: center;
+            padding: 1rem;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .nutrition-card-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .nutrition-card-label {
+            font-size: 0.9rem;
+            color: #6c757d;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .goal-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+            
+            .btn-group-custom {
+                flex-direction: column;
+            }
+            
+            .btn-primary-custom, .btn-secondary-custom {
+                width: 100%;
+            }
+            
+            .nutrition-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .tutorial-time {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+
+        /* Loading Animation */
+        .loading-container {
+            display: none;
+            justify-content: center;
+            align-items: center;
+            height: 200px;
+        }
+
+        .loading-container.active {
+            display: flex;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgba(67, 97, 238, 0.2);
+            border-radius: 50%;
+            border-top-color: var(--primary-color);
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: white;
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification-icon {
+            font-size: 1.5rem;
+            margin-right: 1rem;
+            color: var(--success-color);
+        }
+
+        .notification-message {
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <!-- Welcome Screen -->
+        <div class="welcome-screen" id="welcomeScreen">
+            <div class="logo">DietGenius</div>
+            <div class="tagline">Tu coach personal de nutrición y fitness</div>
+            
+            <!-- Language Selection -->
+            <div class="language-selection">
+                <h3 class="mb-3 text-center">Selecciona tu idioma</h3>
+                <button class="language-btn" onclick="selectLanguage('es')">
+                    <div>
+                        <span class="flag-icon">🇪🇸</span>
+                        <span>Español</span>
+                    </div>
+                    <i class="bi bi-chevron-right"></i>
+                </button>
+                <button class="language-btn" onclick="selectLanguage('en')">
+                    <div>
+                        <span class="flag-icon">🇬🇧</span>
+                        <span>English</span>
+                    </div>
+                    <i class="bi bi-chevron-right"></i>
+                </button>
+                <button class="language-btn" onclick="selectLanguage('fr')">
+                    <div>
+                        <span class="flag-icon">🇫🇷</span>
+                        <span>Français</span>
+                    </div>
+                    <i class="bi bi-chevron-right"></i>
+                </button>
+                <button class="language-btn" onclick="selectLanguage('pt')">
+                    <div>
+                        <span class="flag-icon">🇵🇹</span>
+                        <span>Português</span>
+                    </div>
+                    <i class="bi bi-chevron-right"></i>
+                </button>
+            </div>
+            
+            <!-- Measurement System Selection -->
+            <div class="measurement-system" id="measurementSystem" style="display: none;">
+                <h3 class="mb-3 text-center">Selecciona tu sistema de medición</h3>
+                <button class="system-btn" onclick="selectMeasurementSystem('metric')">
+                    <i class="bi bi-rulers me-2"></i>
+                    <span>Métrico (kg, cm)</span>
+                </button>
+                <button class="system-btn" onclick="selectMeasurementSystem('imperial')">
+                    <i class="bi bi-speedometer2 me-2"></i>
+                    <span>Imperial (lb, ft)</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Main App -->
+        <div class="main-app" id="mainApp">
+            <!-- Navigation -->
+            <nav class="navbar navbar-expand-lg navbar-dark">
+                <div class="container">
+                    <a class="navbar-brand" href="#">DietGenius</a>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="navbarNav">
+                        <ul class="navbar-nav ms-auto">
+                            <li class="nav-item">
+                                <a class="nav-link active" href="#" onclick="showStep(1)">Perfil</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#" onclick="showStep(2)">Objetivo</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#" onclick="showStep(3)">Alimentos</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#" onclick="showStep(4)">Recetas</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#" onclick="showStep(5)">Ejercicios</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Steps Container -->
+            <div class="container steps-container">
+                <!-- Progress Bar -->
+                <div class="progress-container">
+                    <div class="progress">
+                        <div class="progress-bar" id="progressBar" role="progressbar" style="width: 20%"></div>
+                    </div>
+                </div>
+
+                <!-- Step 1: Personal Information -->
+                <div class="step active" id="step1">
+                    <div class="step-header">
+                        <h2 class="step-title">Información Personal</h2>
+                        <p class="step-description">Cuéntanos sobre ti para personalizar tu plan</p>
+                    </div>
+
+                    <div class="form-card">
+                        <h4 class="mb-3">Género</h4>
+                        <div class="gender-selection">
+                            <div class="gender-option" onclick="selectGender('male')">
+                                <div class="gender-icon">♂️</div>
+                                <div>Masculino</div>
+                            </div>
+                            <div class="gender-option" onclick="selectGender('female')">
+                                <div class="gender-icon">♀️</div>
+                                <div>Femenino</div>
+                            </div>
+                            <div class="gender-option" onclick="selectGender('other')">
+                                <div class="gender-icon">⚧️</div>
+                                <div>Otro</div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="age" class="form-label">Edad</label>
+                                <input type="number" class="form-control" id="age" placeholder="25">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="weight" class="form-label">Peso <span id="weightUnit">(kg)</span></label>
+                                <input type="number" class="form-control" id="weight" placeholder="70">
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="height" class="form-label">Estatura <span id="heightUnit">(cm)</span></label>
+                                <input type="number" class="form-control" id="height" placeholder="170">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="activity" class="form-label">Nivel de Actividad</label>
+                                <select class="form-select" id="activity">
+                                    <option value="sedentary">Sedentario</option>
+                                    <option value="light">Ligero (1-3 días/semana)</option>
+                                    <option value="moderate">Moderado (3-5 días/semana)</option>
+                                    <option value="active">Activo (6-7 días/semana)</option>
+                                    <option value="very-active">Muy Activo (atleta)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="btn-group-custom">
+                        <button class="btn-secondary-custom" onclick="resetForm()">Reiniciar</button>
+                        <button class="btn-primary-custom" onclick="nextStep()">Siguiente</button>
+                    </div>
+                </div>
+
+                <!-- Step 2: Goal Selection -->
+                <div class="step" id="step2">
+                    <div class="step-header">
+                        <h2 class="step-title">¿Cuál es tu objetivo?</h2>
+                        <p class="step-description">Selecciona el objetivo que quieres alcanzar</p>
+                    </div>
+
+                    <div class="form-card">
+                        <h4 class="mb-3">Objetivos Principales</h4>
+                        <div class="goal-grid">
+                            <div class="goal-card" onclick="selectGoal('muscle')">
+                                <div class="goal-icon">💪</div>
+                                <div>Ganar Masa Muscular</div>
+                            </div>
+                            <div class="goal-card" onclick="selectGoal('endurance')">
+                                <div class="goal-icon">🏃</div>
+                                <div>Mejorar Resistencia</div>
+                            </div>
+                            <div class="goal-card" onclick="selectGoal('weight-loss')">
+                                <div class="goal-icon">⚖️</div>
+                                <div>Pérdida de Peso</div>
+                            </div>
+                            <div class="goal-card" onclick="selectGoal('maintenance')">
+                                <div class="goal-icon">🔄</div>
+                                <div>Mantenimiento</div>
+                            </div>
+                        </div>
+
+                        <h4 class="mb-3 mt-4">Deportes Específicos</h4>
+                        <div class="goal-grid">
+                            <div class="goal-card" onclick="selectGoal('football')">
+                                <div class="goal-icon">⚽</div>
+                                <div>Fútbol</div>
+                            </div>
+                            <div class="goal-card" onclick="selectGoal('basketball')">
+                                <div class="goal-icon">🏀</div>
+                                <div>Baloncesto</div>
+                            </div>
+                            <div class="goal-card" onclick="selectGoal('boxing')">
+                                <div class="goal-icon">🥊</div>
+                                <div>Boxeo</div>
+                            </div>
+                            <div class="goal-card" onclick="selectGoal('swimming')">
+                                <div class="goal-icon">🏊</div>
+                                <div>Natación</div>
+                            </div>
+                            <div class="goal-card" onclick="selectGoal('cycling')">
+                                <div class="goal-icon">🚴</div>
+                                <div>Ciclismo</div>
+                            </div>
+                            <div class="goal-card" onclick="selectGoal('yoga')">
+                                <div class="goal-icon">🧘</div>
+                                <div>Yoga</div>
+                            </div>
+                            <div class="goal-card" onclick="selectGoal('tennis')">
+                                <div class="goal-icon">🎾</div>
+                                <div>Tenis</div>
+                            </div>
+                            <div class="goal-card" onclick="selectGoal('running')">
+                                <div class="goal-icon">🏃‍♂️</div>
+                                <div>Correr</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="btn-group-custom">
+                        <button class="btn-secondary-custom" onclick="prevStep()">Anterior</button>
+                        <button class="btn-primary-custom" onclick="nextStep()">Siguiente</button>
+                    </div>
+                </div>
+
+                <!-- Step 3: Food Input -->
+                <div class="step" id="step3">
+                    <div class="step-header">
+                        <h2 class="step-title">¿Qué alimentos tienes?</h2>
+                        <p class="step-description">Agrega los alimentos que tienes disponibles para crear recetas personalizadas</p>
+                    </div>
+
+                    <div class="form-card">
+                        <div class="food-input-container">
+                            <div class="input-group mb-3">
+                                <input type="text" class="form-control" id="foodInput" placeholder="Ej: pollo, arroz, tomate...">
+                                <button class="btn btn-primary" type="button" onclick="addFood()">Agregar</button>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <h5>Alimentos seleccionados:</h5>
+                                <div id="selectedFoods">
+                                    <!-- Los alimentos se agregarán aquí dinámicamente -->
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <h5>Alimentos comunes (haz clic para agregar):</h5>
+                                <div class="d-flex flex-wrap">
+                                    <span class="food-tag" onclick="quickAddFood('pollo')">pollo</span>
+                                    <span class="food-tag" onclick="quickAddFood('carne')">carne</span>
+                                    <span class="food-tag" onclick="quickAddFood('pescado')">pescado</span>
+                                    <span class="food-tag" onclick="quickAddFood('arroz')">arroz</span>
+                                    <span class="food-tag" onclick="quickAddFood('pasta')">pasta</span>
+                                    <span class="food-tag" onclick="quickAddFood('patatas')">patatas</span>
+                                    <span class="food-tag" onclick="quickAddFood('verduras')">verduras</span>
+                                    <span class="food-tag" onclick="quickAddFood('frutas')">frutas</span>
+                                    <span class="food-tag" onclick="quickAddFood('huevos')">huevos</span>
+                                    <span class="food-tag" onclick="quickAddFood('legumbres')">legumbres</span>
+                                    <span class="food-tag" onclick="quickAddFood('lacteos')">lácteos</span>
+                                    <span class="food-tag" onclick="quickAddFood('pan')">pan</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="btn-group-custom">
+                        <button class="btn-secondary-custom" onclick="prevStep()">Anterior</button>
+                        <button class="btn-primary-custom" onclick="generateRecipes()">Generar Recetas</button>
+                    </div>
+                </div>
+
+                <!-- Step 4: Recipes -->
+                <div class="step" id="step4">
+                    <div class="step-header">
+                        <h2 class="step-title">Tus Recetas Personalizadas</h2>
+                        <p class="step-description">Basadas en tus objetivos y los alimentos disponibles</p>
+                    </div>
+
+                    <div class="loading-container" id="loadingContainer">
+                        <div class="spinner"></div>
+                    </div>
+
+                    <div id="recipesContainer">
+                        <!-- Las recetas se agregarán aquí dinámicamente -->
+                    </div>
+
+                    <div class="btn-group-custom">
+                        <button class="btn-secondary-custom" onclick="prevStep()">Anterior</button>
+                        <button class="btn-primary-custom" onclick="nextStep()">Ver Ejercicios</button>
+                    </div>
+                </div>
+
+                <!-- Step 5: Exercises -->
+                <div class="step" id="step5">
+                    <div class="step-header">
+                        <h2 class="step-title">Tu Plan de Ejercicios</h2>
+                        <p class="step-description">Personalizado según tu objetivo y nivel de actividad</p>
+                    </div>
+
+                    <div class="loading-container" id="exerciseLoadingContainer">
+                        <div class="spinner"></div>
+                    </div>
+
+                    <div id="exercisesContainer">
+                        <!-- Los ejercicios se agregarán aquí dinámicamente -->
+                    </div>
+
+                    <div class="btn-group-custom">
+                        <button class="btn-secondary-custom" onclick="prevStep()">Anterior</button>
+                        <button class="btn-primary-custom" onclick="resetForm()">Comenzar de Nuevo</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tutorial Modal -->
+    <div class="tutorial-modal" id="tutorialModal">
+        <div class="tutorial-content">
+            <div class="tutorial-header">
+                <img class="tutorial-header-image" id="tutorialImage" src="" alt="">
+                <div class="tutorial-header-overlay">
+                    <h2 class="tutorial-title" id="tutorialTitle"></h2>
+                </div>
+                <button class="tutorial-close" onclick="closeTutorial()">
+                    <i class="bi bi-x"></i>
+                </button>
+            </div>
+            
+            <div class="tutorial-body">
+                <div class="tutorial-section">
+                    <h3 class="tutorial-section-title">
+                        <i class="bi bi-clock"></i>
+                        Tiempo de preparación
+                    </h3>
+                    <div class="tutorial-time">
+                        <div class="time-item">
+                            <i class="bi bi-alarm"></i>
+                            <span id="prepTime">Preparación: 15 min</span>
+                        </div>
+                        <div class="time-item">
+                            <i class="bi bi-fire"></i>
+                            <span id="cookTime">Cocción: 20 min</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tutorial-section">
+                    <h3 class="tutorial-section-title">
+                        <i class="bi bi-basket"></i>
+                        Ingredientes
+                    </h3>
+                    <ul class="ingredients-list" id="ingredientsList">
+                        <!-- Los ingredientes se agregarán aquí dinámicamente -->
+                    </ul>
+                </div>
+                
+                <div class="tutorial-section">
+                    <h3 class="tutorial-section-title">
+                        <i class="bi bi-list-ol"></i>
+                        Instrucciones paso a paso
+                    </h3>
+                    <ol class="steps-list" id="stepsList">
+                        <!-- Los pasos se agregarán aquí dinámicamente -->
+                    </ol>
+                </div>
+                
+                <div class="tutorial-section">
+                    <h3 class="tutorial-section-title">
+                        <i class="bi bi-bar-chart"></i>
+                        Información nutricional
+                    </h3>
+                    <div class="tutorial-nutrition">
+                        <div class="nutrition-grid">
+                            <div class="nutrition-card">
+                                <div class="nutrition-card-value" id="modalCalories">0</div>
+                                <div class="nutrition-card-label">Calorías</div>
+                            </div>
+                            <div class="nutrition-card">
+                                <div class="nutrition-card-value" id="modalProtein">0g</div>
+                                <div class="nutrition-card-label">Proteínas</div>
+                            </div>
+                            <div class="nutrition-card">
+                                <div class="nutrition-card-value" id="modalCarbs">0g</div>
+                                <div class="nutrition-card-label">Carbohidratos</div>
+                            </div>
+                            <div class="nutrition-card">
+                                <div class="nutrition-card-value" id="modalFat">0g</div>
+                                <div class="nutrition-card-label">Grasas</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        <div class="notification-icon">
+            <i class="bi bi-check-circle-fill"></i>
+        </div>
+        <div class="notification-message" id="notificationMessage">
+            Acción completada con éxito
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Global variables
+        let currentStep = 1;
+        let selectedLanguage = 'es';
+        let measurementSystem = 'metric';
+        let userData = {
+            gender: '',
+            age: '',
+            weight: '',
+            height: '',
+            activity: '',
+            goal: '',
+            foods: []
+        };
+
+        // Recipe database with relevant images and tutorials
+        const recipeDatabase = {
+            pollo: {
+                name: 'Pechuga de Pollo a la Parrilla',
+                description: 'Deliciosa pechuga de pollo marinada y a la parrilla, perfecta para ganar masa muscular.',
+                calories: 165,
+                protein: 31,
+                carbs: 0,
+                fat: 3.6,
+                image: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=800&h=400&fit=crop',
+                difficulty: 2,
+                prepTime: '15 min',
+                cookTime: '20 min',
+                ingredients: [
+                    { name: 'Pechuga de pollo', amount: '200g' },
+                    { name: 'Aceite de oliva', amount: '1 cucharada' },
+                    { name: 'Jugo de limón', amount: '2 cucharadas' },
+                    { name: 'Ajo', amount: '2 dientes' },
+                    { name: 'Perejil', amount: '1 cucharada' },
+                    { name: 'Sal y pimienta', amount: 'Al gusto' }
+                ],
+                steps: [
+                    'Corta la pechuga de pollo en filetes de grosor uniforme.',
+                    'En un bol, mezcla el aceite de oliva, el jugo de limón, el ajo picado, el perejil, sal y pimienta.',
+                    'Coloca el pollo en la marinada y refrigera durante al menos 30 minutos.',
+                    'Calienta la parrilla a temperatura media-alta.',
+                    'Cocina el pollo durante 6-8 minutos por cada lado, hasta que esté dorado y completamente cocido.',
+                    'Deja reposar el pollo durante 5 minutos antes de cortar y servir.'
+                ]
+            },
+            carne: {
+                name: 'Carne Asada con Verduras',
+                description: 'Carne de res magra asada con una selección de verduras frescas.',
+                calories: 250,
+                protein: 26,
+                carbs: 0,
+                fat: 15,
+                image: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=800&h=400&fit=crop',
+                difficulty: 3,
+                prepTime: '20 min',
+                cookTime: '30 min',
+                ingredients: [
+                    { name: 'Carne de res magra', amount: '200g' },
+                    { name: 'Pimiento rojo', amount: '1 unidad' },
+                    { name: 'Pimiento verde', amount: '1 unidad' },
+                    { name: 'Cebolla', amount: '1 unidad' },
+                    { name: 'Calabacín', amount: '1 unidad' },
+                    { name: 'Aceite de oliva', amount: '2 cucharadas' },
+                    { name: 'Sal y pimienta', amount: 'Al gusto' },
+                    { name: 'Hierbas aromáticas', amount: '1 cucharada' }
+                ],
+                steps: [
+                    'Corta la carne en trozos medianos y sazona con sal, pimienta y hierbas aromáticas.',
+                    'Lava y corta las verduras en trozos similares.',
+                    'Calienta una sartén grande con aceite de oliva a fuego medio-alto.',
+                    'Sella la carne por todos lados hasta que esté dorada, luego retírala de la sartén.',
+                    'En la misma sartén, añade las verduras y saltea durante 10-12 minutos hasta que estén tiernas.',
+                    'Vuelve a añadir la carne a la sartén y cocina todo junto durante 5 minutos más.',
+                    'Sirve caliente y disfruta.'
+                ]
+            },
+            pescado: {
+                name: 'Salmón al Horno',
+                description: 'Salmón fresco al horno con limón y hierbas, rico en omega-3.',
+                calories: 208,
+                protein: 22,
+                carbs: 0,
+                fat: 13,
+                image: 'https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=800&h=400&fit=crop',
+                difficulty: 1,
+                prepTime: '10 min',
+                cookTime: '15 min',
+                ingredients: [
+                    { name: 'Filete de salmón', amount: '200g' },
+                    { name: 'Limón', amount: '1 unidad' },
+                    { name: 'Aceite de oliva', amount: '1 cucharada' },
+                    { name: 'Eneldo fresco', amount: '1 cucharada' },
+                    { name: 'Ajo', amount: '1 diente' },
+                    { name: 'Sal y pimienta', amount: 'Al gusto' }
+                ],
+                steps: [
+                    'Precalienta el horno a 200°C (400°F).',
+                    'Coloca el filete de salmón en una bandeja para hornear forrada con papel de aluminio.',
+                    'Rocía el salmón con aceite de oliva y sazona con sal y pimienta.',
+                    'Agrega el ajo picado y el eneldo fresco sobre el salmón.',
+                    'Corta el limón en rodajas y colócalas sobre el pescado.',
+                    'Hornea durante 12-15 minutos, o hasta que el salmón esté opaco y se desmenuce fácilmente con un tenedor.',
+                    'Sirve inmediatamente con una ensalada fresca o verduras al vapor.'
+                ]
+            },
+            arroz: {
+                name: 'Arroz Integral con Verduras',
+                description: 'Arroz integral cocido con una mezcla colorida de verduras salteadas.',
+                calories: 216,
+                protein: 5,
+                carbs: 45,
+                fat: 1.8,
+                image: 'https://images.unsplash.com/photo-1536304993881-ff1e5d5c2534?w=800&h=400&fit=crop',
+                difficulty: 1,
+                prepTime: '10 min',
+                cookTime: '25 min',
+                ingredients: [
+                    { name: 'Arroz integral', amount: '1 taza' },
+                    { name: 'Agua o caldo de verduras', amount: '2 tazas' },
+                    { name: 'Zanahoria', amount: '1 unidad' },
+                    { name: 'Guisantes', amount: '1/2 taza' },
+                    { name: 'Maíz', amount: '1/2 taza' },
+                    { name: 'Cebolla', amount: '1/2 unidad' },
+                    { name: 'Aceite de oliva', amount: '1 cucharada' },
+                    { name: 'Sal y pimienta', amount: 'Al gusto' }
+                ],
+                steps: [
+                    'Enjuaga el arroz integral bajo agua fría hasta que el agua salga clara.',
+                    'Calienta el aceite en una olla a fuego medio. Añade la cebolla picada y sofríe hasta que esté transparente.',
+                    'Agrega la zanahoria picada y cocina por 3 minutos más.',
+                    'Añade el arroz y remueve durante 2 minutos hasta que esté ligeramente tostado.',
+                    'Vierte el agua o caldo, sazona con sal y pimienta, y lleva a ebullición.',
+                    'Reduce el fuego, tapa la olla y cocina a fuego lento durante 20-25 minutos.',
+                    'Añade los guisantes y el maíz durante los últimos 5 minutos de cocción.',
+                    'Retira del fuego y deja reposar durante 5 minutos antes de servir.'
+                ]
+            },
+            pasta: {
+                name: 'Pasta Integral con Salsa de Tomate',
+                description: 'Pasta integral con salsa de tomate casera y albahaca fresca.',
+                calories: 200,
+                protein: 8,
+                carbs: 40,
+                fat: 2,
+                image: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800&h=400&fit=crop',
+                difficulty: 2,
+                prepTime: '15 min',
+                cookTime: '20 min',
+                ingredients: [
+                    { name: 'Pasta integral', amount: '100g' },
+                    { name: 'Tomates frescos', amount: '4 unidades' },
+                    { name: 'Ajo', amount: '2 dientes' },
+                    { name: 'Albahaca fresca', amount: '1/4 taza' },
+                    { name: 'Aceite de oliva', amount: '2 cucharadas' },
+                    { name: 'Sal y pimienta', amount: 'Al gusto' },
+                    { name: 'Queso parmesano', amount: '2 cucharadas' }
+                ],
+                steps: [
+                    'Cocina la pasta según las instrucciones del paquete hasta que esté al dente.',
+                    'Mientras tanto, calienta el aceite en una sartén a fuego medio.',
+                    'Añade el ajo picado y sofríe durante 1 minuto hasta que esté fragante.',
+                    'Agrega los tomates picados, sal y pimienta. Cocina durante 10-15 minutos hasta que la salsa espese.',
+                    'Añade la albahaca fresca picada a la salsa y mezcla bien.',
+                    'Escurre la pasta y resérvela un poco del agua de cocción.',
+                    'Añade la pasta a la salsa y mezcla bien. Si es necesario, añade un poco del agua de cocción para conseguir la consistencia deseada.',
+                    'Sirve con queso parmesano rallado por encima y más albahaca fresca si lo deseas.'
+                ]
+            },
+            patatas: {
+                name: 'Patatas Asadas con Romero',
+                description: 'Patatas asadas con aceite de oliva y romero fresco.',
+                calories: 154,
+                protein: 3,
+                carbs: 34,
+                fat: 0.2,
+                image: 'https://images.unsplash.com/photo-1512058564366-18510be2c191?w=800&h=400&fit=crop',
+                difficulty: 1,
+                prepTime: '10 min',
+                cookTime: '30 min',
+                ingredients: [
+                    { name: 'Patatas', amount: '3 unidades medianas' },
+                    { name: 'Aceite de oliva', amount: '2 cucharadas' },
+                    { name: 'Romero fresco', amount: '2 cucharadas' },
+                    { name: 'Ajo en polvo', amount: '1 cucharadita' },
+                    { name: 'Sal', amount: '1 cucharadita' },
+                    { name: 'Pimienta negra', amount: '1/2 cucharadita' }
+                ],
+                steps: [
+                    'Precalienta el horno a 200°C (400°F).',
+                    'Lava bien las patatas y sécalas. No es necesario pelarlas.',
+                    'Corta las patatas en gajos de tamaño uniforme.',
+                    'En un bol grande, mezcla las patatas con el aceite de oliva, el romero picado, el ajo en polvo, sal y pimienta.',
+                    'Extiende las patatas en una bandeja para hornear en una sola capa.',
+                    'Hornea durante 25-30 minutos, dándoles la vuelta a mitad de cocción, hasta que estén doradas y tiernas por dentro.',
+                    'Sírvelas calientes como guarnición o como plato principal.'
+                ]
+            },
+            verduras: {
+                name: 'Ensalada Mixta Fresca',
+                description: 'Ensalada variada con lechuga, tomate, pepino y aderezo ligero.',
+                calories: 50,
+                protein: 2,
+                carbs: 10,
+                fat: 0.2,
+                image: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=800&h=400&fit=crop',
+                difficulty: 1,
+                prepTime: '15 min',
+                cookTime: '0 min',
+                ingredients: [
+                    { name: 'Lechuga mixta', amount: '2 tazas' },
+                    { name: 'Tomates cherry', amount: '1 taza' },
+                    { name: 'Pepino', amount: '1/2 unidad' },
+                    { name: 'Pimiento rojo', amount: '1/4 unidad' },
+                    { name: 'Cebolla morada', amount: '1/4 unidad' },
+                    { name: 'Aceite de oliva', amount: '1 cucharada' },
+                    { name: 'Vinagre balsámico', amount: '1 cucharadita' },
+                    { name: 'Sal y pimienta', amount: 'Al gusto' }
+                ],
+                steps: [
+                    'Lava y seca bien todas las verduras.',
+                    'Corta los tomates por la mitad, el pepino en rodajas finas y el pimiento y la cebolla en juliana fina.',
+                    'En un bol grande, mezcla la lechuga con los tomates, el pepino, el pimiento y la cebolla.',
+                    'En un frasco pequeño, combina el aceite de oliva, el vinagre balsámico, sal y pimienta. Agita bien para emulsionar.',
+                    'Vierte el aderezo sobre la ensalada y mezcla suavemente.',
+                    'Sirve inmediatamente para mantener las verduras crujientes.'
+                ]
+            },
+            frutas: {
+                name: 'Fruta Fresca de Temporada',
+                description: 'Selección de frutas frescas de temporada, ricas en vitaminas.',
+                calories: 80,
+                protein: 1,
+                carbs: 20,
+                fat: 0.2,
+                image: 'https://images.unsplash.com/photo-1610832958506-aa56368176cf?w=800&h=400&fit=crop',
+                difficulty: 1,
+                prepTime: '10 min',
+                cookTime: '0 min',
+                ingredients: [
+                    { name: 'Fresas', amount: '1 taza' },
+                    { name: 'Arándanos', amount: '1/2 taza' },
+                    { name: 'Plátano', amount: '1 unidad' },
+                    { name: 'Naranja', amount: '1 unidad' },
+                    { name: 'Miel', amount: '1 cucharadita' },
+                    { name: 'Menta fresca', amount: 'Para decorar' }
+                ],
+                steps: [
+                    'Lava bien todas las frutas.',
+                    'Corta las fresas en cuartos y el plátano en rodajas.',
+                    'Pela la naranja y sepárala en gajos.',
+                    'En un bol, mezcla todas las frutas.',
+                    'Rocía con un poco de miel por encima para dar un toque dulce.',
+                    'Decora con hojas de menta fresca y sirve frío.'
+                ]
+            },
+            huevos: {
+                name: 'Huevos Revueltos con Espinacas',
+                description: 'Huevos revueltos cremosos con espinacas frescas y un toque de queso.',
+                calories: 180,
+                protein: 14,
+                carbs: 2,
+                fat: 12,
+                image: 'https://images.unsplash.com/photo-1586190848861-99aa4a171e90?w=800&h=400&fit=crop',
+                difficulty: 1,
+                prepTime: '5 min',
+                cookTime: '5 min',
+                ingredients: [
+                    { name: 'Huevos', amount: '3 unidades' },
+                    { name: 'Espinacas frescas', amount: '1 taza' },
+                    { name: 'Queso feta', amount: '2 cucharadas' },
+                    { name: 'Leche', amount: '1 cucharada' },
+                    { name: 'Mantequilla', amount: '1 cucharadita' },
+                    { name: 'Sal y pimienta', amount: 'Al gusto' }
+                ],
+                steps: [
+                    'Bate los huevos en un bol con la leche, sal y pimienta.',
+                    'Calienta la mantequilla en una sartén a fuego medio.',
+                    'Añade las espinacas y cocínalas hasta que se marchiten, unos 2 minutos.',
+                    'Vierte los huevos batidos sobre las espinacas.',
+                    'Cocina lentamente, moviendo suavemente con una espátula hasta que los huevos estén casi cocidos pero aún cremosos.',
+                    'Añade el queso feta desmenuzado y mezcla suavemente.',
+                    'Retira del fuego y sirve inmediatamente con pan tostado.'
+                ]
+            },
+            legumbres: {
+                name: 'Lentejas Estofadas',
+                description: 'Lentejas cocidas lentamente con verduras y especias aromáticas.',
+                calories: 230,
+                protein: 18,
+                carbs: 40,
+                fat: 0.8,
+                image: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800&h=400&fit=crop',
+                difficulty: 2,
+                prepTime: '15 min',
+                cookTime: '40 min',
+                ingredients: [
+                    { name: 'Lentejas', amount: '1 taza' },
+                    { name: 'Cebolla', amount: '1 unidad' },
+                    { name: 'Zanahoria', amount: '2 unidades' },
+                    { name: 'Apio', amount: '2 tallos' },
+                    { name: 'Tomate triturado', amount: '1 taza' },
+                    { name: 'Caldo de verduras', amount: '4 tazas' },
+                    { name: 'Comino', amount: '1 cucharadita' },
+                    { name: 'Pimentón', amount: '1 cucharadita' },
+                    { name: 'Aceite de oliva', amount: '2 cucharadas' },
+                    { name: 'Sal y pimienta', amount: 'Al gusto' }
+                ],
+                steps: [
+                    'Enjuaga las lentejas y escúrrelas.',
+                    'Pica finamente la cebolla, las zanahorias y el apio.',
+                    'Calienta el aceite en una olla grande a fuego medio. Añade la cebolla y sofríe hasta que esté transparente.',
+                    'Agrega las zanahorias y el apio y cocina durante 5 minutos más.',
+                    'Añade el comino, el pimentón y cocina por 1 minuto más hasta que las especias desprendan su aroma.',
+                    'Incorpora las lentejas, el tomate triturado y el caldo. Lleva a ebullición.',
+                    'Reduce el fuego, tapa la olla y cocina a fuego lento durante 30-35 minutos hasta que las lentejas estén tiernas.',
+                    'Sazona con sal y pimienta al gusto.',
+                    'Sirve caliente con un chorrito de aceite de oliva por encima.'
+                ]
+            },
+            lacteos: {
+                name: 'Yogur Griego con Frutas',
+                description: 'Yogur griego cremoso con frutas frescas y un toque de miel.',
+                calories: 150,
+                protein: 15,
+                carbs: 20,
+                fat: 2,
+                image: 'https://images.unsplash.com/photo-1488477181946-6428a0291777?w=800&h=400&fit=crop',
+                difficulty: 1,
+                prepTime: '5 min',
+                cookTime: '0 min',
+                ingredients: [
+                    { name: 'Yogur griego natural', amount: '1 taza' },
+                    { name: 'Frutas mixtas', amount: '1 taza' },
+                    { name: 'Miel', amount: '1 cucharada' },
+                    { name: 'Nueces', amount: '2 cucharadas' },
+                    { name: 'Granola', amount: '2 cucharadas' }
+                ],
+                steps: [
+                    'Vierte el yogur griego en un bol.',
+                    'Lava y corta las frutas en trozos pequeños.',
+                    'Añade las frutas sobre el yogur.',
+                    'Rocía con miel por encima.',
+                    'Añade las nueces y la granola para dar textura.',
+                    'Mezcla suavemente y sirve frío.'
+                ]
+            },
+            pan: {
+                name: 'Pan Integral con Aguacate',
+                description: 'Rebanada de pan integral tostado con aguacate fresco y un toque de limón.',
+                calories: 160,
+                protein: 4,
+                carbs: 25,
+                fat: 7,
+                image: 'https://images.unsplash.com/photo-1586444248902-2f64eddc13df?w=800&h=400&fit=crop',
+                difficulty: 1,
+                prepTime: '5 min',
+                cookTime: '3 min',
+                ingredients: [
+                    { name: 'Pan integral', amount: '2 rebanadas' },
+                    { name: 'Aguacate maduro', amount: '1 unidad' },
+                    { name: 'Limón', amount: '1/2 unidad' },
+                    { name: 'Sal', amount: 'Al gusto' },
+                    { name: 'Pimienta negra', amount: 'Al gusto' },
+                    { name: 'Chile en polvo', amount: 'Opcional' },
+                    { name: 'Huevo', amount: 'Opcional' }
+                ],
+                steps: [
+                    'Tuesta las rebanadas de pan hasta que estén doradas y crujientes.',
+                    'Corta el aguacate por la mitad, retira el hueso y saca la pulpa con una cuchara.',
+                    'Aplasta el aguacate en un bol con un tenedor hasta obtener la consistencia deseada.',
+                    'Añade el jugo de limón, sal y pimienta al gusto. Mezcla bien.',
+                    'Si deseas, puedes añadir un poco de chile en polvo para dar un toque picante.',
+                    'Unta el aguacate sobre las rebanadas de pan tostado.',
+                    'Opcionalmente, puedes añadir un huevo cocido o frito por encima para más proteína.',
+                    'Sirve inmediatamente.'
+                ]
+            }
+        };
+
+        // Combined recipes
+        const combinedRecipes = [
+            {
+                name: 'Bowl de Proteína Completo',
+                description: 'Un bowl balanceado con pollo a la parrilla, arroz integral, verduras salteadas y aguacate.',
+                calories: 450,
+                protein: 40,
+                carbs: 35,
+                fat: 15,
+                image: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=800&h=400&fit=crop',
+                difficulty: 2,
+                prepTime: '20 min',
+                cookTime: '30 min',
+                ingredients: [
+                    { name: 'Pechuga de pollo', amount: '150g' },
+                    { name: 'Arroz integral', amount: '1/2 taza' },
+                    { name: 'Brócoli', amount: '1 taza' },
+                    { name: 'Pimiento rojo', amount: '1/2 unidad' },
+                    { name: 'Aguacate', amount: '1/2 unidad' },
+                    { name: 'Aceite de sésamo', amount: '1 cucharadita' },
+                    { name: 'Salsa de soja', amount: '1 cucharada' },
+                    { name: 'Jengibre', amount: '1 cucharadita' },
+                    { name: 'Ajo', amount: '1 diente' }
+                ],
+                steps: [
+                    'Cocina el arroz integral según las instrucciones del paquete.',
+                    'Corta el pollo en tiras y marínalo con salsa de soja, jengibre y ajo durante 15 minutos.',
+                    'Corta el brócoli en pequeños ramilletes y el pimiento en tiras.',
+                    'Calienta una sartén con aceite de sésamo y saltea el pollo hasta que esté dorado y cocido. Retira y reserva.',
+                    'En la misma sartén, saltea las verduras durante 5-7 minutos hasta que estén tiernas pero crujientes.',
+                    'Corta el aguacate en rodajas.',
+                    'En un bowl, coloca el arroz como base, añade el pollo, las verduras y el aguacate por encima.',
+                    'Rocía con un poco más de salsa de soja si lo deseas y sirve.'
+                ]
+            },
+            {
+                name: 'Ensalada de Atún y Legumbres',
+                description: 'Ensalada nutritiva con atún, lentejas, verduras frescas y aderezo de yogur.',
+                calories: 380,
+                protein: 32,
+                carbs: 30,
+                fat: 10,
+                image: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?w=800&h=400&fit=crop',
+                difficulty: 1,
+                prepTime: '15 min',
+                cookTime: '0 min',
+                ingredients: [
+                    { name: 'Atún en lata', amount: '1 lata' },
+                    { name: 'Lentejas cocidas', amount: '1 taza' },
+                    { name: 'Tomates cherry', amount: '1 taza' },
+                    { name: 'Pepino', amount: '1/2 unidad' },
+                    { name: 'Cebolla roja', amount: '1/4 unidad' },
+                    { name: 'Yogur natural', amount: '2 cucharadas' },
+                    { name: 'Jugo de limón', amount: '1 cucharada' },
+                    { name: 'Aceite de oliva', amount: '1 cucharada' },
+                    { name: 'Sal y pimienta', amount: 'Al gusto' }
+                ],
+                steps: [
+                    'Escurre bien el atún y desmenúzalo en un bol grande.',
+                    'Añade las lentejas cocidas escurridas al bol.',
+                    'Corta los tomates por la mitad, el pepino en rodajas y la cebolla en juliana fina.',
+                    'Añade las verduras al bol con el atún y las lentejas.',
+                    'En un frasco pequeño, mezcla el yogur, el jugo de limón, el aceite de oliva, sal y pimienta para hacer el aderezo.',
+                    'Vierte el aderezo sobre la ensalada y mezcla bien.',
+                    'Refrigera durante 15 minutos antes de servir para que los sabores se integren.'
+                ]
+            },
+            {
+                name: 'Pasta con Carne y Tomate',
+                description: 'Pasta integral con carne molida magra y salsa de tomate casera.',
+                calories: 420,
+                protein: 28,
+                carbs: 45,
+                fat: 12,
+                image: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800&h=400&fit=crop',
+                difficulty: 2,
+                prepTime: '15 min',
+                cookTime: '25 min',
+                ingredients: [
+                    { name: 'Pasta integral', amount: '100g' },
+                    { name: 'Carne molida magra', amount: '150g' },
+                    { name: 'Tomates frescos', amount: '4 unidades' },
+                    { name: 'Cebolla', amount: '1 unidad' },
+                    { name: 'Ajo', amount: '2 dientes' },
+                    { name: 'Albahaca fresca', amount: '1/4 taza' },
+                    { name: 'Aceite de oliva', amount: '2 cucharadas' },
+                    { name: 'Sal y pimienta', amount: 'Al gusto' },
+                    { name: 'Queso parmesano', amount: '2 cucharadas' }
+                ],
+                steps: [
+                    'Cocina la pasta según las instrucciones del paquete hasta que esté al dente.',
+                    'Mientras tanto, calienta el aceite en una sartén a fuego medio.',
+                    'Añade la cebolla picada y sofríe hasta que esté transparente.',
+                    'Agrega el ajo picado y cocina por 1 minuto más.',
+                    'Añade la carne molida y cocina hasta que esté dorada, desmenuzándola con una cuchara.',
+                    'Incorpora los tomates picados, sal y pimienta. Cocina durante 15 minutos hasta que la salsa espese.',
+                    'Añade la albahaca fresca picada a la salsa y mezcla bien.',
+                    'Escurre la pasta y mézclala con la salsa de carne.',
+                    'Sirve con queso parmesano rallado por encima.'
+                ]
+            },
+            {
+                name: 'Revuelto de Huevos con Patatas',
+                description: 'Huevos revueltos con patatas salteadas y verduras de temporada.',
+                calories: 340,
+                protein: 18,
+                carbs: 35,
+                fat: 14,
+                image: 'https://images.unsplash.com/photo-1586190848861-99aa4a171e90?w=800&h=400&fit=crop',
+                difficulty: 2,
+                prepTime: '10 min',
+                cookTime: '20 min',
+                ingredients: [
+                    { name: 'Huevos', amount: '3 unidades' },
+                    { name: 'Patatas', amount: '2 unidades medianas' },
+                    { name: 'Pimiento verde', amount: '1/2 unidad' },
+                    { name: 'Cebolla', amount: '1/4 unidad' },
+                    { name: 'Aceite de oliva', amount: '2 cucharadas' },
+                    { name: 'Leche', amount: '1 cucharada' },
+                    { name: 'Sal y pimienta', amount: 'Al gusto' },
+                    { name: 'Perejil', amount: 'Para decorar' }
+                ],
+                steps: [
+                    'Pela las patatas y córtalas en cubos pequeños.',
+                    'Calienta 1 cucharada de aceite en una sartén a fuego medio. Añade las patatas y cocínalas durante 15 minutos hasta que estén tiernas y doradas.',
+                    'Mientras tanto, pica la cebolla y el pimiento.',
+                    'En otra sartén, calienta la otra cucharada de aceite y sofríe la cebolla y el pimiento hasta que estén tiernos.',
+                    'Bate los huevos en un bol con la leche, sal y pimienta.',
+                    'Añade las patatas cocidas a la sartén con las verduras y mezcla bien.',
+                    'Vierte los huevos batidos sobre las patatas y verduras. Cocina lentamente, moviendo suavemente con una espátula hasta que los huevos estén cremosos pero cocidos.',
+                    'Espolvorea con perejil fresco picado y sirve caliente.'
+                ]
+            },
+            {
+                name: 'Bowl de Quinoa y Salmón',
+                description: 'Quinoa cocida con salmón a la parrilla, aguacate y aderezo de limón.',
+                calories: 410,
+                protein: 35,
+                carbs: 30,
+                fat: 16,
+                image: 'https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=800&h=400&fit=crop',
+                difficulty: 2,
+                prepTime: '15 min',
+                cookTime: '20 min',
+                ingredients: [
+                    { name: 'Quinoa', amount: '1/2 taza' },
+                    { name: 'Filete de salmón', amount: '150g' },
+                    { name: 'Aguacate', amount: '1/2 unidad' },
+                    { name: 'Edamame', amount: '1/2 taza' },
+                    { name: 'Rábanos', amount: '4 unidades' },
+                    { name: 'Limón', amount: '1 unidad' },
+                    { name: 'Aceite de oliva', amount: '1 cucharada' },
+                    { name: 'Sal y pimienta', amount: 'Al gusto' },
+                    { name: 'Cilantro fresco', amount: 'Para decorar' }
+                ],
+                steps: [
+                    'Cocina la quinoa según las instrucciones del paquete. Generalmente, usa 2 partes de agua por 1 parte de quinoa y cocina durante 15 minutos.',
+                    'Mientras, sazona el salmón con sal y pimienta.',
+                    'Calienta una sartén antiadherente a fuego medio-alto y cocina el salmón durante 4-5 minutos por cada lado, hasta que esté dorado y cocido.',
+                    'Cocina el edamame según las instrucciones del paquete (generalmente 5 minutos en agua hirviendo).',
+                    'Corta el aguacate y los rábanos en rodajas finas.',
+                    'Para el aderezo, mezcla el jugo de limón, el aceite de oliva, sal y pimienta en un bol pequeño.',
+                    'En un bowl, coloca la quinoa como base. Añade el salmón desmenuzado, el edamame, el aguacate y los rábanos.',
+                    'Rocía con el aderezo de limón y decora con cilantro fresco.'
+                ]
+            }
+        ];
+
+        // Exercise database
+        const exerciseDatabase = {
+            muscle: [
+                {
+                    name: 'Sentadillas con Barra',
+                    description: 'Ejercicio fundamental para desarrollar piernas y glúteos.',
+                    sets: '4 series',
+                    reps: '8-12 repeticiones',
+                    rest: '90 segundos',
+                    image: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&h=400&fit=crop'
+                },
+                {
+                    name: 'Press de Banca',
+                    description: 'Excelente para desarrollar el pectoral, tríceps y hombros.',
+                    sets: '4 series',
+                    reps: '8-10 repeticiones',
+                    rest: '90 segundos',
+                    image: 'https://images.unsplash.com/photo-1517963879433-6ad2193621a3?w=800&h=400&fit=crop'
+                },
+                {
+                    name: 'Deadlift',
+                    description: 'El rey de los ejercicios para fuerza total.',
+                    sets: '4 series',
+                    reps: '5-8 repeticiones',
+                    rest: '120 segundos',
+                    image: 'https://images.unsplash.com/photo-1581009146145-b5ef0b87d1d0?w=800&h=400&fit=crop'
+                },
+                {
+                    name: 'Dominadas',
+                    description: 'Perfectas para desarrollar espalda y bíceps.',
+                    sets: '3 series',
+                    reps: 'Al fallo',
+                    rest: '60 segundos',
+                    image: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&h=400&fit=crop'
+                }
+            ],
+            endurance: [
+                {
+                    name: 'Correr en Cinta',
+                    description: 'Cardio de impacto moderado para mejorar resistencia.',
+                    duration: '30-45 minutos',
+                    intensity: 'Zona 2-3',
+                    image: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&h=400&fit=crop'
+                },
+                {
+                    name: 'HIIT',
+                    description: 'Entrenamiento de intervalos de alta intensidad.',
+                    duration: '20 minutos',
+                    intensity: 'Alta',
+                    image: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&h=400&fit=crop'
+                },
+                {
+                    name: 'Ciclismo',
+                    description: 'Cardio de bajo impacto con alta resistencia.',
+                    duration: '45-60 minutos',
+                    intensity: 'Moderada',
+                    image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&h=400&fit=crop'
+                },
+                {
+                    name: 'Natación',
+                    description: 'Ejercicio completo de cuerpo con bajo impacto.',
+                    duration: '30-45 minutos',
+                    intensity: 'Moderada',
+                    image: 'https://images.unsplash.com/photo-1530549387789-4c1017266635?w=800&h=400&fit=crop'
+                }
+            ],
+            'weight-loss': [
+                {
+                    name: 'Circuito Completo',
+                    description: 'Combinación de ejercicios para quemar calorías.',
+                    rounds: '3-4 rondas',
+                    duration: '45 segundos por ejercicio',
+                    rest: '15 segundos entre ejercicios',
+                    image: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&h=400&fit=crop'
+                },
+                {
+                    name: 'Burpees',
+                    description: 'Ejercicio completo que quema muchas calorías.',
+                    sets: '3 series',
+                    reps: '15-20 repeticiones',
+                    rest: '60 segundos',
+                    image: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&h=400&fit=crop'
+                },
+                {
+                    name: 'Saltos a la Caja',
+                    description: 'Ejercicio pliométrico para acelerar el metabolismo.',
+                    sets: '3 series',
+                    reps: '12-15 repeticiones',
+                    rest: '60 segundos',
+                    image: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&h=400&fit=crop'
+                },
+                {
+                    name: 'Kettlebell Swings',
+                    description: 'Excelente para quemar grasa y mejorar condición.',
+                    sets: '4 series',
+                    reps: '20-25 repeticiones',
+                    rest: '45 segundos',
+                    image: 'https://images.unsplash.com/photo-1581009146145-b5ef0b87d1d0?w=800&h=400&fit=crop'
+                }
+            ],
+            maintenance: [
+                {
+                    name: 'Yoga Flow',
+                    description: 'Secuencia de yoga para flexibilidad y bienestar.',
+                    duration: '30-45 minutos',
+                    focus: 'Flexibilidad y equilibrio',
+                    image: 'https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=800&h=400&fit=crop'
+                },
+                {
+                    name: 'Pilates',
+                    description: 'Fortalecimiento del core y postura.',
+                    duration: '30-40 minutos',
+                    focus: 'Core y estabilidad',
+                    image: 'https://images.unsplash.com/photo-1599901860904-17e6ed7083a0?w=800&h=400&fit=crop'
+                },
+                {
+                    name: 'Caminata Rápida',
+                    description: 'Cardio suave para mantenerse activo.',
+                    duration: '45-60 minutos',
+                    intensity: 'Ligera',
+                    image: 'https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=800&h=400&fit=crop'
+                },
+                {
+                    name: 'Estiramientos',
+                    description: 'Sesión de estiramientos profundos.',
+                    duration: '20-30 minutos',
+                    focus: 'Movilidad',
+                    image: 'https://images.unsplash.com/photo-1545205597-3d9d02c29597?w=800&h=400&fit=crop'
+                }
+            ],
+            football: [
+                {
+                    name: 'Sprints y Cambios de Dirección',
+                    description: 'Simula movimientos específicos del fútbol.',
+                    sets: '6 series',
+                    distance: '20-30 metros',
+                    rest: '45 segundos',
+                    image: 'https://images.unsplash.com/photo-1517466787929-bc90951d0974?w=800&h=400&fit=crop'
+                },
+                {
+                    name: 'Ejercicios de Agilidad con Conos',
+                    description: 'Mejora la coordinación y velocidad de reacción.',
+                    duration: '15-20 minutos',
+                    focus: 'Agilidad',
+                    image: 'https://images.unsplash.com/photo-1517466787929-bc90951d0974?w=800&h=400&fit=crop'
+                },
+                {
+                    name: 'Saltos Pliométricos',
+                    description: 'Mejora la potencia en las piernas.',
+                    sets: '4 series',
+                    reps: '10-12 repeticiones',
+                    rest: '60 segundos',
+                    image: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&h=400&fit=crop'
+                },
+                {
+                    name: 'Ejercicios de Core',
+                    description: 'Fortalecimiento para estabilidad en el campo.',
+                    duration: '15 minutos',
+                    focus: 'Estabilidad',
+                    image: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&h=400&fit=crop'
+                }
+            ],
+            basketball: [
+                {
+                    name: 'Saltos Verticales',
+                    description: 'Mejora la altura del salto.',
+                    sets: '4 series',
+                    reps: '12-15 repeticiones',
+                    rest: '90 segundos',
+                    image: 'https://images.unsplash.com/photo-1546519638-68e109498ffc?w=800&h=400&fit=crop'
+                },
+                {
+                    name: 'Agilidad con Escalera',
+                    description: 'Mejora la velocidad de pies.',
+                    duration: '10-15 minutos',
+                    focus: 'Velocidad',
+                    image: 'https://images.unsplash.com/photo-1546519638-68e109498ffc?w=800&h=400&fit=crop'
+                },
+                {
+                    name: 'Lanzamientos de Medicina Ball',
+                    description: 'Mejora la potencia del lanzamiento.',
+                    sets: '3 series',
+                    reps: '10-12 repeticiones',
+                    rest: '60 segundos',
+                    image: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&h=400&fit=crop'
+                },
+                {
+                    name: 'Defensas Laterales',
+                    description: 'Mejora el movimiento defensivo.',
+                    duration: '10 minutos',
+                    focus: 'Movilidad lateral',
+                    image: 'https://images.unsplash.com/photo-1546519638-68e109498ffc?w=800&h=400&fit=crop'
+                }
+            ],
+            boxing: [
+                {
+                    name: 'Saco de Boxeo',
+                    description: 'Combinación de golpes y resistencia.',
+                    rounds: '5 rondas',
+                    duration: '3 minutos por ronda',
+                    rest: '1 minuto entre rondas',
+                    image: 'https://images.unsplash.com/photo-1554907984-15263bfd63bd?w=800&h=400&fit=crop'
+                },
+                {
+                    name: 'Cuerda para Saltar',
+                    description: 'Mejora el ritmo y la resistencia.',
+                    duration: '10-15 minutos',
+                    intensity: 'Moderada',
+                    image: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&h=400&fit=crop'
+                },
+                {
+                    name: 'Shadow Boxing',
+                    description: 'Técnica y velocidad sin oposición.',
+                    rounds: '3 rondas',
+                    duration: '3 minutos por ronda',
+                    rest: '1 minuto',
+                    image: 'https://images.unsplash.com/photo-1554907984-15263bfd63bd?w=800&h=400&fit=crop'
+                },
+                {
+                    name: 'Fortalecimiento de Core',
+                    description: 'Base para la potencia de golpes.',
+                    duration: '15 minutos',
+                    focus: 'Rotación y estabilidad',
+                    image: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&h=400&fit=crop'
+                }
+            ],
+            swimming: [
+                {
+                    name: 'Nado Libre Intervalos',
+                    description: 'Mejora la velocidad y resistencia.',
+                    sets: '8 series',
+                    distance: '50 metros',
+                    rest: '30 segundos',
+                    image: 'https://images.unsplash.com/photo-1530549387789-4c1017266635?w=800&h=400&fit
